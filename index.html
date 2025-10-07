@@ -1,80 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Type Sprint SWC</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="bg"></div>
-    <main class="wrap">
-      <header class="topbar">
-        <h1 class="title glow-text">Type Sprint <span>SWC</span></h1>
-        <div class="mode-switch" role="tablist" aria-label="Game modes">
-          <button class="tab active" data-mode="time">Time Attack</button>
-          <button class="tab" data-mode="zen">Zen 50</button>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Type Sprint SWC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="bg"></div>
+  <main class="wrap">
+    <header class="topbar">
+      <h1 class="title glow-text">Type Sprint <span>SWC</span></h1>
+      <div class="mode-switch" role="tablist" aria-label="Game modes">
+        <button class="tab active" data-mode="time">Time Attack</button>
+        <button class="tab" data-mode="zen">Zen 50</button>
+      </div>
+    </header>
+
+    <section class="panel glass">
+      <div class="controls">
+        <button id="startBtn" class="btn btn-primary glow-ring">Start</button>
+        <button id="restartBtn" class="btn btn-ghost">Restart</button>
+        <label class="toggle">
+          <input id="soundToggle" type="checkbox" checked />
+          <span>I am Cool</span>
+        </label>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Timer</div>
+          <div id="timer" class="value">60</div>
         </div>
-      </header>
-
-      <section class="panel glass">
-        <div class="controls">
-          <button id="startBtn" class="btn btn-primary glow-ring">Start</button>
-          <button id="restartBtn" class="btn btn-ghost">Restart</button>
-          <label class="toggle">
-            <input id="soundToggle" type="checkbox" checked />
-            <span>Sound</span>
-          </label>
+        <div class="stat">
+          <div class="label">WPM</div>
+          <div id="wpm" class="value">0</div>
         </div>
-
-        <div class="stats">
-          <div class="stat">
-            <div class="label">Timer</div>
-            <div id="timer" class="value">60</div>
-          </div>
-          <div class="stat">
-            <div class="label">WPM</div>
-            <div id="wpm" class="value">0</div>
-          </div>
-          <div class="stat">
-            <div class="label">Accuracy</div>
-            <div id="acc" class="value">100%</div>
-          </div>
-          <div class="stat">
-            <div class="label">Streak</div>
-            <div id="streak" class="value">0</div>
-          </div>
-          <div class="stat">
-            <div class="label">Best</div>
-            <div id="best" class="value">0</div>
-          </div>
+        <div class="stat">
+          <div class="label">Accuracy</div>
+          <div id="acc" class="value">100%</div>
         </div>
-
-        <div id="playfield" class="playfield" aria-live="polite" aria-atomic="true">
-          <div id="words" class="words"></div>
-          <div id="caret" class="caret glow-ring" aria-hidden="true"></div>
+        <div class="stat">
+          <div class="label">Streak</div>
+          <div id="streak" class="value">0</div>
         </div>
-
-        <div class="helper">
-          <p>Type the words. Space to submit each word. You can also click on the field then type. Mobile users can tap anywhere to bring the keyboard.</p>
+        <div class="stat">
+          <div class="label">Best</div>
+          <div id="best" class="value">0</div>
         </div>
+      </div>
 
-        <input id="hiddenInput" class="hidden-input" autocomplete="off" autocapitalize="none" spellcheck="false" />
-      </section>
+      <div id="playfield" class="playfield" aria-live="polite" aria-atomic="true">
+        <div id="words" class="words"></div>
+        <div id="caret" class="caret glow-ring" aria-hidden="true"></div>
+      </div>
 
-      <footer class="footer">
-        <a href="README.md">Open README</a>
-        <span class="dot">•</span>
-        <a href="https://github.com/" target="_blank" rel="noopener">Push to GitHub guide below</a>
-      </footer>
-    </main>
+      <div class="helper">
+        <p>Type the words. Space to submit each word. You can also click on the field then type. Mobile users can tap anywhere to bring the keyboard.</p>
+      </div>
 
-    <audio id="snd-good" src="data:audio/wav;base64,UklGRmQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABYAZGF0YQAAAAAAAAD///8=" preload="auto"></audio>
-    <audio id="snd-bad" src="data:audio/wav;base64,UklGRmQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABYAZGF0YQAAAAAAAAD///8=" preload="auto"></audio>
+      <input id="hiddenInput" class="hidden-input" autocomplete="off" autocapitalize="none" spellcheck="false" />
+    </section>
 
-    <script src="script.js"></script>
-  </body>
+    <footer class="footer">
+      <a href="README.md">Open README</a>
+      <span class="dot">•</span>
+      <a href="https://github.com/" target="_blank" rel="noopener">Push to GitHub guide below</a>
+    </footer>
+  </main>
+
+  <audio id="snd-good" src="data:audio/wav;base64,UklGRmQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABYAZGF0YQAAAAAAAAD///8=" preload="auto"></audio>
+  <audio id="snd-bad" src="data:audio/wav;base64,UklGRmQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABYAZGF0YQAAAAAAAAD///8=" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+
 </html>

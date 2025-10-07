@@ -1,8 +1,8 @@
 // Type Sprint SWC - Typing trainer game
 // No external libs required
 
-const $ = sel => document.querySelector(sel);
-const $$ = sel => Array.from(document.querySelectorAll(sel));
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
 const startBtn = $("#startBtn");
 const restartBtn = $("#restartBtn");
@@ -20,26 +20,72 @@ const tabs = $$(".tab");
 
 let mode = "time"; // "time" or "zen"
 
-tabs.forEach(t => {
+tabs.forEach((t) => {
   t.addEventListener("click", () => {
-    tabs.forEach(b => b.classList.remove("active"));
+    tabs.forEach((b) => b.classList.remove("active"));
     t.classList.add("active");
     mode = t.dataset.mode;
     resetGame();
   });
 });
 
-const WORDS = `time water day year people way art world school state family student group country problem hand part place case week company system program question work night point home room mother area money story fact month lot right study book eye job word business issue side kind head house service friend father power hour game line end member law car city community name president team minute idea kid body information back parent face others level office door health person art war history party result change morning reason research girl guy moment air teacher force education foot boy age policy process music market sense nation plan college interest death experience effect use class control care field development role effort rate heart drug show leader light voice wife police mind price report decision son view relationship town road arm difference value building action model season society tax director position player record paper space ground form event official matter centre couple site project activity star table need court oil situation cost industry figure street image phone data practice piece land product doctor wall patient worker news test movie north love support technology step baby computer type attention film tree source organisation hair look century evidence window culture chance brother energy period course summer plant opportunity term letter condition choice rule daughter administration south husband congress floor campaign material population economy hospital church bank winner scene meeting conference unit future customer leader`
-  .split(/\s+/)
-  .filter(Boolean);
+const WORDS =
+  `time water day year people way art world school state family student group country problem hand part place case week company system program question work night point home room mother area money story fact month lot right study book eye job word business issue side kind head house service friend father power hour game line end member law car city community name president team minute idea kid body information back parent face others level office door health person art war history party result change morning reason research girl guy moment air teacher force education foot boy age policy process music market sense nation plan college interest death experience effect use class control care field development role effort rate heart drug show leader light voice wife police mind price report decision son view relationship town road arm difference value building action model season society tax director position player record paper space ground form event official matter centre couple site project activity star table need court oil situation cost industry figure street image phone data practice piece land product doctor wall patient worker news test movie north love support technology step baby computer type attention film tree source organisation hair look century evidence window culture chance brother energy period course summer plant opportunity term letter condition choice rule daughter administration south husband congress floor campaign material population economy hospital church bank winner scene meeting conference unit future customer leader`
+    .split(/\s+/)
+    .filter(Boolean);
 
 // Provide some additional randomish words to reduce repetition
-const COMMON = ["focus","swift","zebra","jazz","oxygen","whisper","brisk","vivid","sprint","calm","smile","spark","clear","rapid","curve","quantum","laptop","email","coffee","keyboard","screen","mouse","wallet","pencil","paper","phone","charger","cable","router","packet","server","cookie","cache","array","object","string","boolean","number","function","promise","render","frame","paint","layout"];
+const COMMON = [
+  "focus",
+  "swift",
+  "zebra",
+  "jazz",
+  "oxygen",
+  "whisper",
+  "brisk",
+  "vivid",
+  "sprint",
+  "calm",
+  "smile",
+  "spark",
+  "clear",
+  "rapid",
+  "curve",
+  "quantum",
+  "laptop",
+  "email",
+  "coffee",
+  "keyboard",
+  "screen",
+  "mouse",
+  "wallet",
+  "pencil",
+  "paper",
+  "phone",
+  "charger",
+  "cable",
+  "router",
+  "packet",
+  "server",
+  "cookie",
+  "cache",
+  "array",
+  "object",
+  "string",
+  "boolean",
+  "number",
+  "function",
+  "promise",
+  "render",
+  "frame",
+  "paint",
+  "layout",
+];
 WORDS.push(...COMMON);
 
 let state;
 
-function pickWords(n = 200) {
+function pickWords(n = 300) {
   const res = [];
   for (let i = 0; i < n; i++) {
     res.push(WORDS[Math.floor(Math.random() * WORDS.length)]);
@@ -65,7 +111,7 @@ function renderWords(list) {
 }
 
 function resetGame() {
-  const sequence = pickWords(260);
+  const sequence = pickWords(100);
   state = {
     started: false,
     finished: false,
@@ -80,7 +126,7 @@ function resetGame() {
     streak: 0,
     bestStreak: 0,
     wordsDone: 0,
-    zenTarget: 50
+    zenTarget: 50,
   };
   renderWords(sequence);
   updateStats();
@@ -123,7 +169,12 @@ function startTimer() {
   };
   timerHandle = setTimeout(tick, 1000);
 }
-function stopTimer() { if (timerHandle) { clearTimeout(timerHandle); timerHandle = null; } }
+function stopTimer() {
+  if (timerHandle) {
+    clearTimeout(timerHandle);
+    timerHandle = null;
+  }
+}
 
 function calcTimeMinutes() {
   const elapsed = (performance.now() - state.startTime) / 1000;
@@ -155,12 +206,16 @@ function updateStats() {
 function playGood() {
   if (!soundToggle.checked) return;
   $("#snd-good").currentTime = 0;
-  $("#snd-good").play().catch(() => {});
+  $("#snd-good")
+    .play()
+    .catch(() => {});
 }
 function playBad() {
   if (!soundToggle.checked) return;
   $("#snd-bad").currentTime = 0;
-  $("#snd-bad").play().catch(() => {});
+  $("#snd-bad")
+    .play()
+    .catch(() => {});
 }
 
 function getActiveWordEl() {
@@ -208,7 +263,9 @@ function submitWord() {
 
   // Scroll into view
   if (nextWord) {
-    const y = nextWord.getBoundingClientRect().top - wordsEl.getBoundingClientRect().top;
+    const y =
+      nextWord.getBoundingClientRect().top -
+      wordsEl.getBoundingClientRect().top;
     if (y > wordsEl.clientHeight - 80) {
       wordsEl.scrollTop += 60;
     }
@@ -239,9 +296,13 @@ function typeChar(ch) {
     if (state.charIndex > 0) {
       state.charIndex -= 1;
       const el = chars[state.charIndex];
-      if (el.classList.contains("correct")) { state.correct -= 1; }
-      if (el.classList.contains("wrong")) { state.wrong -= 1; }
-      el.classList.remove("correct","wrong");
+      if (el.classList.contains("correct")) {
+        state.correct -= 1;
+      }
+      if (el.classList.contains("wrong")) {
+        state.wrong -= 1;
+      }
+      el.classList.remove("correct", "wrong");
       positionCaret();
       updateStats();
     }
@@ -291,7 +352,7 @@ function getBest(mode) {
 }
 
 // Input handling
-window.addEventListener("keydown", e => {
+window.addEventListener("keydown", (e) => {
   // Ignore if modifier keys
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (["Tab"].includes(e.key)) return;
