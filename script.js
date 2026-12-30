@@ -157,9 +157,10 @@ function endGame() {
 let timerHandle = null;
 function startTimer() {
   stopTimer();
+  const deadline = performance.now() + state.timeLeft * 1000;
   const tick = () => {
     if (!state.started || state.finished) return;
-    state.timeLeft -= 1;
+    state.timeLeft = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
     timerEl.textContent = state.timeLeft;
     if (state.timeLeft <= 0) {
       endGame();
@@ -354,7 +355,7 @@ function getBest(mode) {
 // Input handling
 window.addEventListener("keydown", (e) => {
   // Ignore if modifier keys
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.isComposing || e.keyCode === 229 || e.metaKey || e.ctrlKey || e.altKey) return;
   if (["Tab"].includes(e.key)) return;
   if (!document.hasFocus()) return;
 

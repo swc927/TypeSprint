@@ -50,3 +50,7 @@ Open `index.html` in a browser.
 ## License
 
 MIT
+
+## Tool update
+
+Calculate time left from a deadline to avoid timer drift and ignore composition keystrokes.
